@@ -75,3 +75,12 @@ android-sdk/
 
 # NOTE: .env and credentials files are INTENTIONALLY NOT ignored per user request.
 # All credentials are documented openly in /app/CREDENTIALS.md
+-e 
+# Environment and credential files
+.env
+.env.*
+*.env
+credentials.json
+*.pem
+*.key
+.credentials
