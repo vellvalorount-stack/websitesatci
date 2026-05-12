@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useCart } from "../context/CartContext";
 import { toast } from "sonner";
+import { PhoneMockup } from "../lib/phoneMockups";
 
 const MAX_FILE_SIZE = 4 * 1024 * 1024;
 
@@ -252,15 +253,13 @@ export default function ProductDetail() {
                     </div>
                   )}
 
-                  {/* Camera cutout */}
-                  <div className="absolute top-6 left-1/2 -translate-x-1/2 w-16 h-16 rounded-2xl border-2 border-[#0A0F1A]/60 bg-[#0A0F1A]/15 backdrop-blur-sm flex items-center justify-center pointer-events-none">
-                    <div className="w-6 h-6 rounded-full bg-[#0A0F1A]/60" />
-                  </div>
+                  {/* Phone-specific camera mockup */}
+                  <PhoneMockup model={product.model} />
                 </div>
               </div>
 
               <div className="absolute bottom-4 left-4 bg-white px-3 py-1.5 text-[10px] uppercase tracking-wider font-bold text-[#000080] border border-[#E2E8F0]">
-                Live Preview
+                Preview: {product.model}
               </div>
               {designImage && (
                 <div className="absolute top-4 right-4 bg-[#000080] text-white px-3 py-1.5 text-[10px] uppercase tracking-wider font-bold">
