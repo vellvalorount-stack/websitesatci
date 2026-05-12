@@ -1,0 +1,79 @@
+{
+  "project_name": "SATCI Custom Case E-commerce",
+  "theme": "light",
+  "archetype": "4 (Swiss & High-Contrast) / E-commerce Variant",
+  "colors": {
+    "background": "#FFFFFF",
+    "surface": "#F8FAFC",
+    "primary": "#000080",
+    "primary_hover": "#000066",
+    "secondary": "#87CEEB",
+    "secondary_hover": "#6CB4D4",
+    "text_main": "#0A0F1A",
+    "text_muted": "#475569",
+    "border": "#E2E8F0"
+  },
+  "typography": {
+    "heading_font": "Outfit, sans-serif",
+    "body_font": "Open Sans, sans-serif",
+    "rules": {
+      "h1": "text-5xl sm:text-6xl lg:text-7xl tracking-tight font-black text-[#0A0F1A]",
+      "h2": "text-3xl sm:text-4xl tracking-tight font-bold text-[#0A0F1A]",
+      "h3": "text-xl sm:text-2xl font-semibold text-[#0A0F1A]",
+      "body": "text-base leading-relaxed text-[#475569]",
+      "button": "text-sm font-bold uppercase tracking-wider"
+    }
+  },
+  "spacing_and_layout": {
+    "container": "max-w-7xl mx-auto px-6 sm:px-8 lg:px-12",
+    "section_padding": "py-20 lg:py-32",
+    "grid_bento": "grid grid-cols-1 md:grid-cols-12 gap-8",
+    "surface_strategy": "Flat background, 1px solid #E2E8F0, no shadow. Hover: -translate-y-1, shadow-lg transition-all duration-300",
+    "customizer_split": "grid grid-cols-1 lg:grid-cols-2 gap-12"
+  },
+  "components": {
+    "header": {
+      "type": "Crystal Glass Nav",
+      "classes": "fixed top-0 w-full z-50 backdrop-blur-xl bg-white/80 border-b border-[#E2E8F0] h-20 flex items-center",
+      "layout": "Logo left (SATCI text or bold icon), Nav links center, Cart/Admin Link right."
+    },
+    "hero_section": {
+      "slogan": "Create your case with your style",
+      "layout": "Grid 12 cols. Left 7 cols: Massive H1 typography, subtext describing quality printing, primary CTA button linking to Customizer. Right 5 cols: Floating phone case visual over a subtle #87CEEB glow.",
+      "cta_button": "bg-[#000080] text-white hover:bg-[#000066] px-8 py-4 rounded-none font-bold"
+    },
+    "catalog_storefront": {
+      "filters": "Top bar pills for Brands (Apple, Samsung) and Material (Softcase, Hardcase, Glass Case). Use subtle bg-[#F8FAFC] and #87CEEB for active state.",
+      "product_card": "Cardless look. Large image area (bg-[#F8FAFC]), title and price below left-aligned. Add to cart CTA on hover."
+    },
+    "interactive_customizer": {
+      "layout": "Split screen on desktop. Left (sticky): Canvas visual preview. Right (scrollable): Upload and configurations.",
+      "preview_canvas": "A relative container. Base phone outline -> User uploaded image (absolute, inside overflow-hidden bounds) -> Mockup case frame overlay on top with transparent center.",
+      "controls": "Shadcn UI Tabs for Materials. Select dropdown for Phone Models. File input for Image upload."
+    },
+    "cart_and_checkout": {
+      "cart": "Slide-out sheet (Shadcn Sheet) or dedicated page. Must show mockup preview thumbnail, phone model, and material.",
+      "checkout": "Guest checkout only. Minimal form. Shadcn Input/Form. Payment gateway placeholder (Midtrans/Xendit visual mock)."
+    },
+    "admin_dashboard": {
+      "layout": "Control Room grid. Tight spacing (gap-4). Sidebar nav.",
+      "components": "Shadcn Table for products/orders. Clean, data-dense. Uses #000080 for primary actions."
+    }
+  },
+  "media": {
+    "hero_visual": "https://images.unsplash.com/photo-1585060544812-6b45742d762f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAxODF8MHwxfHNlYXJjaHwzfHxibGFuayUyMHNtYXJ0cGhvbmUlMjBjYXNlJTIwb24lMjB0YWJsZXxlbnwwfHx8fDE3Nzg1NjQyMDl8MA&ixlib=rb-4.1.0&q=85",
+    "customizer_mockup": "https://images.unsplash.com/photo-1740721610016-ce8577141b78?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwxfHxibGFuayUyMHNtYXJ0cGhvbmUlMjBjYXNlJTIwd2hpdGUlMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3ODU2NDIwNXww&ixlib=rb-4.1.0&q=85",
+    "product_1": "https://images.unsplash.com/photo-1661313382660-8d64bb6e0e2c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwyfHxibGFuayUyMHNtYXJ0cGhvbmUlMjBjYXNlJTIwd2hpdGUlMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3ODU2NDIwNXww&ixlib=rb-4.1.0&q=85",
+    "product_2": "https://images.unsplash.com/photo-1652992691794-a23449dc0acc?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwzfHxibGFuayUyMHNtYXJ0cGhvbmUlMjBjYXNlJTIwd2hpdGUlMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3ODU2NDIwNXww&ixlib=rb-4.1.0&q=85",
+    "texture_bg": "https://images.unsplash.com/photo-1640735853641-5d799222afbe?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHwyfHxjb2xvcmZ1bCUyMGFic3RyYWN0JTIwdGV4dHVyZXxlbnwwfHx8fDE3Nzg1NjQyMDl8MA&ixlib=rb-4.1.0&q=85"
+  },
+  "instructions_to_main_agent": {
+    "testing": "All interactive elements MUST include data-testid attributes (e.g., data-testid='checkout-submit-btn').",
+    "shadcn": "Use Shadcn UI for forms, tabs, dropdowns, and tables. Customize them to fit the flat/1px border design system with #000080 focus states.",
+    "icons": "Install and use lucide-react (default).",
+    "routing": "Setup frontend routing for /, /catalog, /customizer, /checkout, and /admin.",
+    "fonts": "Import 'Outfit' and 'Open Sans' via Google Fonts in index.css.",
+    "canvas_tech": "Implement the customizer with standard absolute positioning and z-index layers. Layer 1: Phone Base, Layer 2: Uploaded Image with pan/zoom logic, Layer 3: Phone Case Frame with transparent center. Use framer-motion for smooth UI transitions.",
+    "mock_data": "Create realistic mock JSON data for products, models (Apple, Samsung), materials (Softcase, Hardcase, Glass Case), and order history for the admin panel."
+  }
+}
