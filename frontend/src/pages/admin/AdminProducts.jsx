@@ -30,14 +30,15 @@ import {
 } from "../../components/ui/table";
 import { Plus, Pencil, Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import { PHONE_MODELS, ALL_BRANDS } from "../../lib/phoneModels";
 
-const BRANDS = ["Apple", "Samsung", "Xiaomi", "Oppo", "Vivo"];
+const BRANDS = ALL_BRANDS;
 const MATERIALS = ["Softcase", "Hardcase", "Glass Case"];
 
 const emptyForm = {
   name: "",
   brand: "Apple",
-  model: "",
+  model: PHONE_MODELS.Apple[0],
   material: "Softcase",
   price: 79000,
   image_url: "",
@@ -217,17 +218,27 @@ export default function AdminProducts() {
               />
             </FormField>
             <FormField label="Model HP" required>
-              <Input
-                data-testid="product-form-model"
+              <Select
                 value={form.model}
-                onChange={(e) => setForm({ ...form, model: e.target.value })}
-                required
-                placeholder="iPhone 15 Pro"
-                className="rounded-none"
-              />
+                onValueChange={(v) => setForm({ ...form, model: v })}
+              >
+                <SelectTrigger data-testid="product-form-model" className="rounded-none">
+                  <SelectValue placeholder="Pilih model HP" />
+                </SelectTrigger>
+                <SelectContent className="max-h-72">
+                  {(PHONE_MODELS[form.brand] || []).map((m) => (
+                    <SelectItem key={m} value={m}>{m}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </FormField>
             <FormField label="Merek HP">
-              <Select value={form.brand} onValueChange={(v) => setForm({ ...form, brand: v })}>
+              <Select
+                value={form.brand}
+                onValueChange={(v) =>
+                  setForm({ ...form, brand: v, model: (PHONE_MODELS[v] || [""])[0] })
+                }
+              >
                 <SelectTrigger data-testid="product-form-brand" className="rounded-none">
                   <SelectValue />
                 </SelectTrigger>

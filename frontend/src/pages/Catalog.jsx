@@ -3,8 +3,15 @@ import { Link } from "react-router-dom";
 import { Layout } from "../components/Layout";
 import { api, formatIDR } from "../lib/api";
 import { ArrowRight, PackageX } from "lucide-react";
+import { PHONE_MODELS, ALL_BRANDS } from "../lib/phoneModels";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../components/ui/select";
 
-const ALL_BRANDS = ["Apple", "Samsung", "Xiaomi", "Oppo", "Vivo"];
 const ALL_MATERIALS = ["Softcase", "Hardcase", "Glass Case"];
 
 export default function Catalog() {
@@ -12,14 +19,22 @@ export default function Catalog() {
   const [loading, setLoading] = useState(true);
   const [brand, setBrand] = useState("all");
   const [material, setMaterial] = useState("all");
+  const [model, setModel] = useState("all");
+
+  // Reset model when brand changes
+  useEffect(() => {
+    setModel("all");
+  }, [brand]);
 
   useEffect(() => {
     setLoading(true);
     api
-      .get("/products", { params: { brand, material } })
+      .get("/products", { params: { brand, material, model } })
       .then((r) => setProducts(r.data))
       .finally(() => setLoading(false));
-  }, [brand, material]);
+  }, [brand, material, model]);
+
+  const modelOptions = brand !== "all" ? PHONE_MODELS[brand] || [] : [];
 
   return (
     <Layout>
@@ -30,7 +45,7 @@ export default function Catalog() {
             Katalog Casing
           </h1>
           <p className="text-[#475569] mt-3 max-w-xl">
-            Pilih merek HP dan jenis bahan casing yang Anda inginkan. Klik produk untuk membuka desainer custom.
+            Pilih merek, tipe HP, dan jenis bahan casing yang Anda inginkan. Klik produk untuk membuka desainer custom.
           </p>
         </div>
 
@@ -50,6 +65,29 @@ export default function Catalog() {
             onChange={setMaterial}
             testid="material"
           />
+
+          {/* Model filter - only show when a specific brand is selected */}
+          {brand !== "all" && modelOptions.length > 0 && (
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3" data-testid="filter-model-group">
+              <span className="text-xs uppercase font-bold tracking-wider text-[#475569] sm:w-32">
+                Tipe HP
+              </span>
+              <Select value={model} onValueChange={setModel}>
+                <SelectTrigger
+                  data-testid="filter-model-select"
+                  className="rounded-none w-full sm:w-72 border-[#E2E8F0] focus:ring-[#000080]"
+                >
+                  <SelectValue placeholder="Pilih tipe HP" />
+                </SelectTrigger>
+                <SelectContent className="max-h-80">
+                  <SelectItem value="all">Semua tipe</SelectItem>
+                  {modelOptions.map((m) => (
+                    <SelectItem key={m} value={m}>{m}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          )}
         </div>
 
         {/* Grid */}
@@ -94,7 +132,7 @@ export default function Catalog() {
                   <div className="mt-4 flex items-start justify-between gap-3">
                     <div>
                       <div className="text-[10px] uppercase tracking-wider text-[#475569] mb-1">
-                        {p.brand} · {p.material}
+                        {p.brand} · {p.model} · {p.material}
                       </div>
                       <div className="font-display font-bold text-[#0A0F1A] leading-tight">
                         {p.name}

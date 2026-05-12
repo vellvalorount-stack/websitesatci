@@ -138,12 +138,14 @@ async def admin_login(payload: AdminLogin):
 
 # ----- Products -----
 @api_router.get("/products", response_model=List[Product])
-async def list_products(brand: Optional[str] = None, material: Optional[str] = None):
+async def list_products(brand: Optional[str] = None, material: Optional[str] = None, model: Optional[str] = None):
     query = {}
     if brand and brand != "all":
         query["brand"] = brand
     if material and material != "all":
         query["material"] = material
+    if model and model != "all":
+        query["model"] = model
     products = await db.products.find(query, {"_id": 0}).sort("created_at", -1).to_list(1000)
     return products
 
