@@ -43,6 +43,7 @@ const emptyForm = {
   image_url: "",
   description: "",
   stock: 100,
+  template_designs_text: "",
 };
 
 export default function AdminProducts() {
@@ -84,6 +85,7 @@ export default function AdminProducts() {
       image_url: p.image_url || "",
       description: p.description || "",
       stock: p.stock,
+      template_designs_text: (p.template_designs || []).join("\n"),
     });
     setOpen(true);
   };
@@ -91,7 +93,21 @@ export default function AdminProducts() {
   const save = async (e) => {
     e.preventDefault();
     try {
-      const payload = { ...form, price: parseInt(form.price), stock: parseInt(form.stock) };
+      const template_designs = form.template_designs_text
+        .split("\n")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const payload = {
+        name: form.name,
+        brand: form.brand,
+        model: form.model,
+        material: form.material,
+        image_url: form.image_url,
+        description: form.description,
+        price: parseInt(form.price),
+        stock: parseInt(form.stock),
+        template_designs,
+      };
       if (editing) {
         await apiAuth.put(`/products/${editing.id}`, payload);
         toast.success("Produk diperbarui");
@@ -138,15 +154,16 @@ export default function AdminProducts() {
               <TableHead>Merek</TableHead>
               <TableHead>Bahan</TableHead>
               <TableHead className="text-right">Harga</TableHead>
+              <TableHead className="text-right">Template</TableHead>
               <TableHead className="text-right">Stok</TableHead>
               <TableHead className="text-right">Aksi</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody data-testid="admin-products-table">
             {loading ? (
-              <TableRow><TableCell colSpan={6} className="text-center py-8">Memuat...</TableCell></TableRow>
+              <TableRow><TableCell colSpan={7} className="text-center py-8">Memuat...</TableCell></TableRow>
             ) : products.length === 0 ? (
-              <TableRow><TableCell colSpan={6} className="text-center py-8 text-[#475569]">Belum ada produk. Klik "Tambah Produk".</TableCell></TableRow>
+              <TableRow><TableCell colSpan={7} className="text-center py-8 text-[#475569]">Belum ada produk. Klik "Tambah Produk".</TableCell></TableRow>
             ) : (
               products.map((p) => (
                 <TableRow key={p.id} data-testid={`admin-product-row-${p.id}`}>
@@ -157,6 +174,7 @@ export default function AdminProducts() {
                   <TableCell>{p.brand}</TableCell>
                   <TableCell>{p.material}</TableCell>
                   <TableCell className="text-right font-bold text-[#000080]">{formatIDR(p.price)}</TableCell>
+                  <TableCell className="text-right text-xs">{(p.template_designs || []).length}</TableCell>
                   <TableCell className="text-right">{p.stock}</TableCell>
                   <TableCell className="text-right">
                     <button
@@ -182,7 +200,7 @@ export default function AdminProducts() {
       </div>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-2xl">
+        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="font-display">
               {editing ? "Edit Produk" : "Tambah Produk Baru"}
@@ -209,10 +227,7 @@ export default function AdminProducts() {
               />
             </FormField>
             <FormField label="Merek HP">
-              <Select
-                value={form.brand}
-                onValueChange={(v) => setForm({ ...form, brand: v })}
-              >
+              <Select value={form.brand} onValueChange={(v) => setForm({ ...form, brand: v })}>
                 <SelectTrigger data-testid="product-form-brand" className="rounded-none">
                   <SelectValue />
                 </SelectTrigger>
@@ -222,10 +237,7 @@ export default function AdminProducts() {
               </Select>
             </FormField>
             <FormField label="Bahan">
-              <Select
-                value={form.material}
-                onValueChange={(v) => setForm({ ...form, material: v })}
-              >
+              <Select value={form.material} onValueChange={(v) => setForm({ ...form, material: v })}>
                 <SelectTrigger data-testid="product-form-material" className="rounded-none">
                   <SelectValue />
                 </SelectTrigger>
@@ -255,7 +267,7 @@ export default function AdminProducts() {
               />
             </FormField>
             <div className="sm:col-span-2">
-              <FormField label="URL Gambar (opsional)">
+              <FormField label="URL Gambar Cover Produk (opsional)">
                 <Input
                   data-testid="product-form-image"
                   value={form.image_url}
@@ -274,6 +286,21 @@ export default function AdminProducts() {
                   className="rounded-none"
                 />
               </FormField>
+            </div>
+            <div className="sm:col-span-2">
+              <FormField label="Template Desain SATCI (URL gambar, satu per baris)">
+                <Textarea
+                  data-testid="product-form-templates"
+                  value={form.template_designs_text}
+                  onChange={(e) => setForm({ ...form, template_designs_text: e.target.value })}
+                  placeholder={"https://images.unsplash.com/photo-1...\nhttps://images.unsplash.com/photo-2..."}
+                  rows={4}
+                  className="rounded-none font-mono text-xs"
+                />
+              </FormField>
+              <p className="text-[10px] text-[#475569] mt-1">
+                Customer dapat memilih salah satu template ini sebagai desain casing mereka. Kosongkan jika hanya menerima desain dari customer.
+              </p>
             </div>
             <DialogFooter className="sm:col-span-2 mt-2">
               <Button type="button" variant="outline" onClick={() => setOpen(false)} className="rounded-none">

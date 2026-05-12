@@ -36,6 +36,7 @@ class Product(BaseModel):
     image_url: str = ""
     description: str = ""
     stock: int = 100
+    template_designs: List[str] = Field(default_factory=list)  # URL gambar template desain SATCI
     created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
 
 
@@ -48,6 +49,7 @@ class ProductCreate(BaseModel):
     image_url: str = ""
     description: str = ""
     stock: int = 100
+    template_designs: List[str] = Field(default_factory=list)
 
 
 class ProductUpdate(BaseModel):
@@ -59,6 +61,7 @@ class ProductUpdate(BaseModel):
     image_url: Optional[str] = None
     description: Optional[str] = None
     stock: Optional[int] = None
+    template_designs: Optional[List[str]] = None
 
 
 class OrderItem(BaseModel):

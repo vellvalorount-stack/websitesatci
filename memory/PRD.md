@@ -24,11 +24,11 @@ Build SATCI e-commerce: custom phone case store with slogan "Create your case wi
 ### Implemented (Feb 2026)
 - Home page with hero "Create your case with your style", features grid, CTA banner
 - Catalog with brand filter (Apple/Samsung/Xiaomi/Oppo/Vivo) and material filter (Softcase/Hardcase/Glass Case)
-- Product detail / Customizer: image upload (base64, max 4MB), canvas preview with phone case mockup, scale + offsetX/Y sliders, quantity selector
+- Product detail / Customizer: **two-step flow** - (1) pilih sumber desain: "Template SATCI" atau "Desain Sendiri", (2a) jika template: grid template untuk dipilih, (2b) jika sendiri: drag-and-drop upload zone + file picker, kemudian **drag-to-position pada canvas** (mouse + touch) dan slider ukuran, max 4MB base64
 - Cart with thumbnails, qty controls, delete, totals (subtotal + Rp 15.000 shipping)
 - Checkout form (name/email/phone/address/city/postal_code/notes) + payment method radio (bank_transfer/ewallet) with mock notice
 - Order confirmation page with order number `SATCI-YYYYMMDD-XXXXXX`
-- Admin login (password), Admin products CRUD with dialog form, Admin orders list with inline status select and detail dialog, stats cards (orders/pending/completed/revenue)
+- Admin login (password), Admin products CRUD with dialog form (now including **template_designs URLs textarea**), Admin orders list with inline status select and detail dialog, stats cards (orders/pending/completed/revenue)
 
 ### Backend Endpoints
 - Public: `GET /api/products`, `GET /api/products/{id}`, `GET /api/products/filters`, `POST /api/orders`, `GET /api/orders/{id}`
